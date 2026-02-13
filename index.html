@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Website for Cipa</title>
+    <style>
+        body {
+            background-color: #ffc0cb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            width: 85%;
+            position: relative;
+            z-index: 100;
+        }
+
+        .cat-gif { width: 140px; margin-bottom: 15px; border-radius: 15px; }
+        h1 { color: #d63384; font-size: 1.6rem; margin: 10px 0; }
+        
+        .btn-group {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn { background-color: #e0e0e0; color: #333; position: relative; }
+
+        .hidden { display: none !important; }
+        
+        .gift-box {
+            background: white;
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 2.5rem;
+            border: 2px dashed #ff4d6d;
+        }
+
+        /* Password Modal Styling */
+        .modal {
+            background: #fff;
+            padding: 15px;
+            border-radius: 15px;
+            border: 2px solid #d63384;
+        }
+        input {
+            width: 85%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border: 1px solid #ffccd5;
+            text-align: center;
+            outline: none;
+        }
+        .clue-box {
+            font-size: 0.8rem;
+            color: #555;
+            text-align: left;
+            background: #fff5f6;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        /* Voucher Styling */
+        .voucher-card {
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            position: relative;
+            border: 2px dashed rgba(255,255,255,0.5);
+            color: white;
+            overflow: hidden;
+        }
+        
+        /* Barcode Visual */
+        .barcode {
+            width: 100px;
+            height: 30px;
+            background: repeating-linear-gradient(90deg, #333, #333 2px, transparent 2px, transparent 4px);
+            margin: 10px auto;
+            opacity: 0.8;
+        }
+
+        .pink-v { background-color: #ff85a2; } /* Hug & Kiss */
+        .brown-v { background-color: #795548; } /* Chocolate */
+        .red-v { background-color: #e91e63; } /* Lifetime */
+
+        .final-box {
+            background: #fff0f3;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            color: #ff4d6d;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="page1" class="container">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueGZueCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/MDJ9IbxxvDUQM/giphy.gif" class="cat-gif">
+        <h1>Will you be my Valentine?</h1>
+        <p style="color: #ff4d6d;">Please say yes...</p>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="goToPage('page2')">Yes!</button>
+            <button id="noBtn" onclick="handleNo()">No</button>
+        </div>
+        <div id="statusText" style="margin-top:15px; font-weight:bold; color:#d63384;"></div>
+    </div>
+
+    <div id="page2" class="container hidden">
+        <h1>YAAYY!! pilih hadiahnya</h1>
+        <p style="color: #ff4d6d;">NB: cobaa pilih semuaa nya sayang hehe</p>
+        <div class="gift-box" onclick="goToWait(1)">🤍</div>
+        <div class="gift-box" onclick="goToWait(2)">🤍</div>
+        <div class="gift-box" onclick="goToPage('passwordPage')">🤍</div>
+    </div>
+
+    <div id="passwordPage" class="container hidden">
+        <div class="modal">
+            <p style="font-weight:bold; color:#d63384; font-size: 0.9rem;">OKEE MASUKKAN PASSWORD DULU SAMPE BENER YAAAAAA</p>
+            <div class="clue-box">
+                <b>INI CLUENYA:</b><br>
+                1. pujian cipaa ke tegar kalo tegar lagi gantengg<br>
+                2. semua huruf double 3 sayang hehe<br>
+                3. ada kalimat "pacar cipa" nyaa
+            </div>
+            <input type="text" id="passInput" placeholder="Ketik di sini...">
+            <br>
+            <button onclick="checkPassword()" style="background:#ff4d6d; color:white; width: 100%;">Submit</button>
+        </div>
+    </div>
+
+    <div id="waitPage" class="container hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMmo3cnBicXFmZzJreHBoZ3BqZ3BqZ3BqZ3BqZ3BqZ3BqZ3BqJmluX3VzZT1z/mlvsekSpx7YlV3mS4f/giphy.gif" class="cat-gif">
+        <h2 style="color:#d63384;">wait yaa sayangkuu...</h2>
+    </div>
+
+    <div id="finalPage" class="container hidden">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNXp6N3B6N3B6N3B6N3B6N3B6N3B6N3B6N3B6N3B6N3B6N3B6N3B6JlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/GeimqsH0TLDt4tScGw/giphy.gif" style="width:100px;">
+        <h2>Yaaaay! 🎉</h2>
+        <div id="voucherOutput"></div>
+        <div class="final-box">
+            I'm so happy you said yes!<br>
+            You just made my day! 🤍<br>
+            <b>You're the best Valentine ever! 💗💗</b>
+        </div>
+        <button onclick="location.reload()" style="margin-top:15px; font-size:0.7rem; background:#eee; border-radius: 10px; padding: 5px 10px;">Ulangi</button>
+    </div>
+
+    <script>
+        let noClicks = 0;
+
+        function handleNo() {
+            noClicks++;
+            const status = document.getElementById('statusText');
+            const noBtn = document.getElementById('noBtn');
+            if (noClicks === 1) {
+                status.innerText = "coba lagi sayangkuu";
+            } else {
+                status.innerText = "pencet yes saayangkuu tegar mohonn :(";
+                noBtn.style.position = 'fixed';
+                noBtn.style.left = Math.random() * (window.innerWidth - 80) + 'px';
+                noBtn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+            }
+        }
+
+        function goToPage(id) {
+            document.querySelectorAll('.container').forEach(c => c.classList.add('hidden'));
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function checkPassword() {
+            const val = document.getElementById('passInput').value.toLowerCase();
+            // Password yang benar berdasarkan clue: "gantenggg pacar cipaaa"
+            if (val.includes("gantenggg") && val.includes("pacar cipaaa")) {
+                goToWait(3);
+            } else {
+                alert("Salah sayang, coba diingat lagi cluenya!");
+            }
+        }
+
+        function goToWait(choice) {
+            goToPage('waitPage');
+            const out = document.getElementById('voucherOutput');
+            
+            let voucherHTML = '';
+            if(choice === 1) {
+                voucherHTML = `<div class="voucher-card pink-v">
+                                <h3>FREE KISS N HUG</h3>
+                                <p>From your kind boyfriend</p>
+                                <div class="barcode"></div>
+                               </div>`;
+            } else if(choice === 2) {
+                voucherHTML = `<div class="voucher-card brown-v">
+                                <h3>FREE CHOCOLATES 🍫</h3>
+                                <p>Redeem this to your kind-hearted boyfriend</p>
+                                <div class="barcode"></div>
+                               </div>`;
+            } else {
+                voucherHTML = `<div class="voucher-card red-v">
+                                <h3>LIFETIME GUARANTEE</h3>
+                                <p>Free 'Sayang' and Love for you forever. Lifetime warranty.</p>
+                                <div class="barcode"></div>
+                               </div>`;
+            }
+            out.innerHTML = voucherHTML;
+
+            setTimeout(() => {
+                goToPage('finalPage');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
